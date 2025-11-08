@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manager Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="loadPendingLeaves()">
+  <h1>Manager Dashboard</h1>
+  <h2>Pending Leave Requests</h2>
+  <table border="1" align="center">
+    <thead>
+      <tr>
+        <th>Employee</th><th>Dept</th><th>Start</th><th>End</th><th>Days</th><th>Reason</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="pendingLeaves"></tbody>
+  </table>
+  <script src="js/main.js"></script>
+</body>
+</html>

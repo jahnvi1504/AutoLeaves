@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="loadUsers(); loadAllLeaves();">
+  <h1>Admin Dashboard</h1>
+
+  <h2>All Users</h2>
+  <table border="1" align="center">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Leaves Left</th>
+      </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+  </table>
+
+  <h2>All Leave Requests</h2>
+  <table border="1" align="center">
+    <thead>
+      <tr>
+        <th>Name</th><th>Department</th><th>Start</th><th>End</th><th>Days</th><th>Reason</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="allLeaves"></tbody>
+  </table>
+
+  <script src="js/main.js"></script>
+</body>
+
+<h3>Create New User</h3>
+<form id="createUserForm">
+  <input type="text" id="name" placeholder="Full Name" required><br>
+  <input type="email" id="email" placeholder="Email" required><br>
+  <input type="password" id="password" placeholder="Password" required><br>
+  
+  <select id="department" required>
+    <option value="">Select Department</option>
+    <option value="IT">IT</option>
+    <option value="HR">HR</option>
+    <option value="Finance">Finance</option>
+  </select><br>
+  
+  <select id="role" required>
+    <option value="">Select Role</option>
+    <option value="employee">Employee</option>
+    <option value="manager">Manager</option>
+    <option value="admin">Admin</option>
+  </select><br>
+  
+  <button type="submit">Create User</button>
+</form>
+
+<p id="userMessage"></p>
+
+<script>
+  document.getElementById("createUserForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const res = await fetch("http://localhost:5000/api/admin/create-user", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        department: document.getElementById("department").value,
+        role: document.getElementById("role").value,
+      }),
+    });
+
+    const data = await res.json();
+    document.getElementById("userMessage").innerText = data.message;
+  });
+</script>
+</html>

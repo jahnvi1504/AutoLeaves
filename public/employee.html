@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="loadMyLeaves()">
+  <h1>Employee Dashboard</h1>
+  <form onsubmit="applyLeave(event)">
+    <h2>Apply for Leave</h2>
+    <input type="date" id="start_date" required>
+    <input type="date" id="end_date" required>
+    <input type="number" id="days" placeholder="Days" required>
+    <textarea id="reason" placeholder="Reason"></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>My Leave History</h2>
+  <table border="1" align="center">
+    <thead>
+      <tr>
+        <th>Start</th><th>End</th><th>Days</th><th>Reason</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="leaveHistory"></tbody>
+  </table>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
